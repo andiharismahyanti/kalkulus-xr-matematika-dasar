@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulus XR — Turunan Fungsi Pecahan by Rism</title>
+<title>Kalkulus XR | Risma</title>
 <style>
 :root{--ink:#172b4d;--muted:#5d6b82;--teal:#087f8c;--gold:#e4a83b;--bg:#f4f7fb;--panel:#fff;--line:#dbe3ed;--good:#13795b;--bad:#b5473c}
 *{box-sizing:border-box}
@@ -56,9 +56,9 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 </head>
 <body>
 <header>
- <div class="eyebrow">Media Pembelajaran Interaktif • Matematika Dasar</div>
- <h1>Kalkulus XR: Turunan Fungsi Pecahan</h1>
- <p>Eksplorasi grafik dan garis singgung dalam ruang 3D, ubah titik pengamatan, lalu berlatih dengan soal yang dihasilkan Generative AI.</p>
+ <div class="eyebrow">Matematika Dasar • Dikembangkan oleh Risma</div>
+ <h1>Kalkulus XR: Memahami Turunan Fungsi Pecahan</h1>
+ <p>Mari amati bentuk grafik, geser titik pengamatan, dan lihat bagaimana turunan menunjukkan kemiringan garis singgung.</p>
 </header>
 <main>
  <section class="card">
@@ -70,7 +70,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
    <button id="vr-fallback" class="secondary" type="button">Mode VR (headset kompatibel)</button>
    <button id="reset-view" class="secondary" type="button">Atur ulang tampilan</button>
   </div>
-  <div id="xr-note" class="hint"> PERLU browser dan perangkat yang mendukung WebXR serta alamat HTTPS. Jika tidak tersedia, eksplorasi 3D tetap dapat dilakukan dengan mouse atau layar sentuh.</div>
+  <div id="xr-note" class="hint">AR/VR memerlukan browser dan perangkat yang mendukung WebXR serta alamat HTTPS. Jika tidak tersedia, eksplorasi 3D tetap dapat dilakukan dengan mouse atau layar sentuh.</div>
   <hr>
   <div class="control">
    <label for="x0"><span>Geser titik pengamatan x₀</span><strong id="x0-label">−1.5</strong></label>
@@ -103,23 +103,23 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
    <div class="kaili"><b>Konteks lokal:</b> produk lokal digunakan sebagai pengantar agar konsep turunan lebih dekat dengan kehidupan sehari-hari mahasiswa. Fokus matematis tetap pada aturan turunan fungsi pecahan.</div>
   </section>
   <section class="card">
-   <h2>3. Latihan adaptif dengan GenAI <span class="pill">Gemini API</span></h2>
-   <p class="muted">Masukkan API key Gemini untuk meminta AI membuat soal baru beserta pembahasan. Kunci hanya disimpan sementara di halaman ini dan tidak ditulis ke file aplikasi.</p>
+   <h2>3. Latihan dan umpan balik <span class="pill">Didukung Gemini</span></h2>
+   <p class="muted">Masukkan Gemini API key untuk membuat variasi latihan dan meminta umpan balik atas jawaban. Kunci API digunakan saat fitur dijalankan dan tidak disimpan dalam file aplikasi.</p>
    <label for="api-key" class="muted"><b>Gemini API key</b></label>
    <input id="api-key" type="password" autocomplete="off" placeholder="Tempel API key di sini">
    <div class="actions">
-    <button id="generate" class="btn" type="button">Buat soal dengan AI</button>
-    <button id="sample" class="btn secondary" type="button">Gunakan soal contoh</button>
+    <button id="generate" class="btn" type="button">Buat variasi soal</button>
+    <button id="sample" class="btn secondary" type="button">Pakai contoh soal</button>
    </div>
-   <div id="ai-status" class="hint">AI aktif setelah API key dimasukkan. Untuk uji coba tanpa API key, gunakan soal contoh.</div>
+   <div id="ai-status" class="hint">Masukkan API key untuk membuat soal baru, atau mulai dengan contoh soal.</div>
    <hr>
-   <div id="question" class="question"><b>Soal akan muncul di sini.</b><br>Pilih “Buat soal dengan AI” atau “Gunakan soal contoh”.</div>
+   <div id="question" class="question"><b>Soal akan muncul di sini.</b><br>Pilih “Buat variasi soal” atau “Pakai contoh soal”.</div>
    <div class="control" style="margin-top:11px">
     <label for="answer"><span>Jawaban Anda</span></label>
     <textarea id="answer" placeholder="Tuliskan turunan atau langkah penyelesaian Anda..."></textarea>
    </div>
    <div class="actions">
-    <button id="check-answer" class="btn" type="button" disabled>Periksa jawaban dengan AI</button>
+    <button id="check-answer" class="btn" type="button" disabled>Minta umpan balik</button>
     <button id="show-key" class="btn secondary" type="button" disabled>Lihat pembahasan</button>
    </div>
    <div id="ai-feedback" class="feedback"></div>
@@ -137,7 +137,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
  </aside>
 </main>
 <footer>
- Prototipe pembelajaran untuk demonstrasi. Koneksi internet diperlukan untuk mengakses Gemini API. Jangan memasukkan API key ke dalam dokumen publik atau membagikan kunci pribadi. Credited by Risma
+ Dikembangkan oleh Risma • Media Pembelajaran Matematika Dasar
 </footer>
 
 <script type="module">
