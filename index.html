@@ -329,14 +329,51 @@ function extractText(data){
 async function gemini(prompt){
  const key=apiKeyInput.value.trim();
  if(!key) throw new Error('Masukkan Gemini API key terlebih dahulu. Anda dapat membuat key melalui Google AI Studio.');
- const response=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','x-goog-api-key':key},
-  body:JSON.stringify({model:'gemini-3.8-flash',store:false,input:prompt})
- });
- const data=await response.json();
- if(!response.ok) throw new Error(data.error?.message||'Permintaan AI gagal. Periksa API key dan koneksi internet.');
- return extractText(data);
+
+ // Coba model utama terlebih dahulu. Jika layanan mengembalikan 503,
+ // lanjutkan sekali dengan model Flash-Lite sebagai cadangan.
+ const models=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+ let lastMessage='Permintaan AI gagal. Periksa API key dan koneksi internet.';
+
+ for(let i=0;i<models.length;i++){
+  const model=models[i];
+  if(i>0) aiStatus.textContent='Model utama sedang padat. Mencoba model cadangan Gemini Flash-Lite...';
+
+  let response;
+  try{
+   response=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({model,store:false,input:prompt})
+   });
+  }catch(networkError){
+   throw new Error('Tidak dapat terhubung ke Gemini. Periksa koneksi internet, lalu coba lagi.');
+  }
+
+  let data={};
+  try{data=await response.json();}catch(parseError){}
+  if(response.ok){
+   const result=extractText(data);
+   if(result) return result;
+   throw new Error('Gemini merespons, tetapi teks jawaban tidak ditemukan. Silakan coba lagi.');
+  }
+
+  lastMessage=data.error?.message||'Permintaan AI gagal. Periksa API key dan koneksi internet.';
+  if(response.status===503 && i<models.length-1){
+   continue;
+  }
+  if(response.status===503){
+   throw new Error('Gemini sedang padat pada model utama maupun cadangan. Coba lagi beberapa menit kemudian. Detail: '+lastMessage);
+  }
+  if(response.status===429){
+   throw new Error('Batas penggunaan Gemini API tercapai atau permintaan terlalu sering. Periksa kuota di Google AI Studio. Detail: '+lastMessage);
+  }
+  if(response.status===400 || response.status===401 || response.status===403){
+   throw new Error('Gemini menolak permintaan. Periksa API key, izin Gemini API, dan format permintaan. Detail: '+lastMessage);
+  }
+  throw new Error(lastMessage);
+ }
+ throw new Error(lastMessage);
 }
 function parseExercise(text){
  try{
